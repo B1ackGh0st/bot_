@@ -1,0 +1,51 @@
+name: Deploy Mini App to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'miniapp/**'
+      - '_config.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'miniapp/**'
+      - '_config.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        
+    - name: Install dependencies (if needed)
+      run: |
+        # Если в будущем понадобятся зависимости
+        # npm install
+        echo "No dependencies to install"
+        
+    - name: Build and deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
+      if: github.ref == 'refs/heads/main'
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./miniapp
+        publish_branch: gh-pages
+        cname: # Добавьте ваш домен если есть
+        
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
+      if: github.ref == 'refs/heads/main'
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./miniapp
+        publish_branch: gh-pages
